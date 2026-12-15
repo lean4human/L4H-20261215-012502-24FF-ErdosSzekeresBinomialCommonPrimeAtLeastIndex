@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inclusive endpoint admits j = n/2 in even rows and j = (n−1)/2 in odd rows. Positive i starts at one, and equal lower indices are excluded by i < j.",
+      "clause": "row-and-indices",
+      "conclusion": "The allowed half-row triples each require a prime witness satisfying the same lower bound and dividing the gcd of the two entries.",
+      "definitions": "Both coefficients use the same natural row n. For integral j, j ≤ n/2 in the source is equivalent to j ≤ floor(n/2), exactly the Lean natural division bound.",
+      "dependencies": "The correspondence uses natural floor division by two and the same-row binomial interpretation of Nat.choose. It follows directly from printed p. 97 and Target.lean lines 4–6.",
+      "hypotheses": "The three Lean premises preserve the source inequalities 1 ≤ i, i < j and j ≤ n/2. The candidate places no additional restriction on admissible rows.",
+      "nonvacuity": "The triple (4,1,2) reaches the even half-row endpoint with gcd(4,6) = 2. The odd-row triple (5,1,2) reaches floor(5/2) with gcd(5,10) = 5.",
+      "quantifiers": "The row n and both lower indices i and j are universally quantified together. The hypotheses restrict the triples before any prime is selected.",
+      "scope_and_credit": "The half-row domain comes from Erdős and Szekeres, printed p. 97, Conjecture 1. The lower bound i ≥ 2 in the preceding gcd growth paragraph and i ≥ 4 in the p. 98 exceptions discussion have their own scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (16,2,6), (2048,2,713), (10,3,5), and (28,5,14), the greatest shared prime equals i. Each triple satisfies equation (4) and fails the strict inequality in equation (5).",
+      "clause": "prime-threshold",
+      "conclusion": "The printed symbol in equation (4) is ≥. The Lean conjunct i ≤ p permits equality and therefore matches the greatest-prime-factor claim.",
+      "definitions": "Nat.Prime p requires an ordinary natural-number prime. For a gcd greater than one, the maximal prime divisor P exists and bounds every possible witness.",
+      "dependencies": "Equation (3) gives gcd ≥ 2^i with i ≥ 1, so the largest prime factor exists. If that largest prime is at least i it witnesses Lean, and any Lean witness forces the largest prime to be at least i.",
+      "hypotheses": "The prime witness is required throughout the half-row range from the preceding clause. The Palomar hypothesis j² < n is absent from the frozen statement.",
+      "nonvacuity": "At (16,2,6), the gcd is 8 and p = 2 witnesses the inclusive bound. This example exhibits the mathematical effect of retaining equality.",
+      "quantifiers": "The existential prime p is inside the universally quantified admissible triple. Each triple can have its own witness.",
+      "scope_and_credit": "Equation (4) is the 1978 conjecture. Printed p. 98 lists low-index cases separately and only discusses a few incidental strict-bound exceptions for i ≥ 4. The cited finite OEIS search describes the strict bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Admissible j = n/2 still uses the same gcd and witness. The example (28,5,14) gives gcd 1080 and retains p = 5 at the half-row endpoint.",
+      "clause": "common-divisibility",
+      "conclusion": "The displayed divisibility formula in both languages matches the final Lean conjunct, with the same common row and the same two lower indices.",
+      "definitions": "Nat.gcd combines Nat.choose n i and Nat.choose n j. The Lean divisibility relation p ∣ Nat.gcd expresses exactly that p is common to the two coefficients.",
+      "dependencies": "Nat.choose and Nat.gcd come from Mathlib. The defining property of gcd gives the equivalence between divisibility of the gcd and divisibility of each entry.",
+      "hypotheses": "Both binomial coefficients are positive because the admissible indices lie between one and n. Equation (3) also ensures that the common gcd is greater than one.",
+      "nonvacuity": "At (4,1,2) the two entries 4 and 6 share p = 2. The half-row hypotheses and the divisibility condition are simultaneously realized.",
+      "quantifiers": "The same existential prime p must divide the gcd for each admissible triple. Equivalently one witness simultaneously divides both binomial coefficients.",
+      "scope_and_credit": "Erdős and Szekeres define P before equation (4) on printed p. 97. The fixed Formal Conjectures full declaration has this divisibility conjunct, and Paul Lee's Palomar proof retains it on the additional range j² < n.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08f8dc352b5dfcb36e866f0a212262573ec18185a3af6fbae8f5db1dc7f5a7da",
+  "repository": "lean4human/L4H-20261215-012502-24FF-ErdosSzekeresBinomialCommonPrimeAtLeastIndex",
+  "reviewer_operation": "site-review-ppBijABC-1woWlP738t-pVfUOJ-0NY-U0sc-Xs5r-64",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source formulation on printed p. 97 gives all three half-row inequalities and the inclusive threshold in equation (4). The definition of P immediately above it and the positivity bound in equations (1) and (3) make the greatest-prime claim equivalent in both directions to the Lean existential. The two frozen languages and the corresponding management projection preserve this entire proposition. Printed pp. 97–98 use equation (5) for the strict threshold and the paragraph after equation (3) for uniform gcd growth with smaller index at least two. Palomar v1 proves the equation (4) conclusion on the restricted range j² < n.",
+  "source_digest": "a5a1898a1c14de477c27f2bf90e3c409687791a1653909a0bb1c1b3d78d73cfb",
+  "target_id": "proposition"
+}
