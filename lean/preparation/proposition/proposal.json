@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,i,j$ be natural numbers with $1\\le i<j\\le n/2$. The two binomial coefficients are taken from row $n$.",
+      "id": "row-and-indices",
+      "lean_fragment": "∀ n i j : ℕ,\n  1 ≤ i → i < j → j ≤ n / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个符合条件的三元组，是否存在素数 $p\\ge i$，满足下列整除条件？",
+      "id": "prime-threshold",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ i ≤ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+      "id": "common-divisibility",
+      "lean_fragment": "p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8d9013ea965485e5152a5e6422f458bbef33287b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the full inclusive bound on the shared prime for each admissible triple. It gives a single target for a proof or a counterexample.",
+      "credit": "Paul Erdős and George Szekeres posed Conjecture 1 and proved the gcd bound in equation (3). Paul Lee registered the case where the square of the larger lower index is below the row number. Liam Price reported two partial ranges with GPT 5.6 Sol Pro, and Thomas Bloom explained the range where the larger lower index is at most three halves of the smaller one.",
+      "motivation": "Two entries in the first half of a binomial row always share a prime factor. Erdős and Szekeres ask how large a shared prime is guaranteed to be.",
+      "statement": "For every admissible triple, does there exist a prime $p\\ge i$ that satisfies the following divisibility condition?\n$$\np\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+      "title": "Erdős Problem 699 on a common prime divisor of two binomial coefficients"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题对每个符合条件的三元组保留公素因子的非严格下界，给出可用证明或反例回答的统一目标。",
+      "credit": "Paul Erdős 与 George Szekeres 在猜想 1 提出该问题，并在式（3）给出最大公因数下界。Paul Lee 登记了较大下标的平方小于行号时的形式化结果。Liam Price 借助 GPT 5.6 Sol Pro 报告了两个部分范围，Thomas Bloom 讲解了较大下标至多为较小下标一点五倍的情形。",
+      "motivation": "同一二项式系数行的前半行中，任取两个符合条件的系数，它们总有公素因子。Erdős 与 Szekeres 追问能保证公素因子至少有多大。",
+      "statement": "对每个符合条件的三元组，是否存在素数 $p\\ge i$，满足下列整除条件？\n$$\np\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+      "title": "Erdős 第 699 题关于同行两个二项式系数的公素因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012502-24FF-ErdosSzekeresBinomialCommonPrimeAtLeastIndex",
+  "review_scope": {
+    "boundary_cases": "The target includes i = 1, i = 2, i = 3, the half-row endpoint j = floor(n/2), and equality p = i whenever i is prime.",
+    "correspondence": {
+      "conclusion": "For each admissible triple there exists a natural prime p with i ≤ p that divides the gcd of the two entries in row n.",
+      "correspondence": "Equation (3) gives a gcd greater than one in the entire half-row range. Its greatest prime factor supplies a witness for equation (4), and any Lean witness is at most that greatest prime factor. A proof or negation of the Lean proposition therefore settles precisely equation (4).",
+      "definitions": "The two binomial coefficients are Nat.choose n i and Nat.choose n j. The original parentheses on the pair denote gcd. P of the pair denotes the greatest prime factor of that gcd.",
+      "hypotheses": "The row and both lower indices range over natural numbers subject to 1 ≤ i < j ≤ n/2. For integer j the source bound is equivalent to j ≤ floor(n/2), the natural division in Lean.",
+      "reviewer": "site-review-ppBijABC-1woWlP738t-pVfUOJ-0NY-U0sc-Xs5r-64",
+      "scope": "Printed p. 97 after equation (3) also proposes uniform gcd growth for 2 ≤ i < j ≤ n/2. Equation (5) concerns the strict threshold p > i, with incidental exceptions for i ≥ 4 discussed on printed p. 98. This review verifies the frozen equation (4) target and the scope of those neighboring statements.",
+      "source_statement": "Erdős and Szekeres, Some number theoretic problems on binomial coefficients (1978), printed p. 97, Conjecture 1, equation (4), and the definition of P in the preceding paragraph."
+    },
+    "dependencies": "Target.lean imports Mathlib for the natural-number operations and predicates. Equation (3) justifies the greatest-prime-factor interpretation. The review uses source and declaration reading, SHA-256 and same-version KaTeX output. Lean elaboration and topic-repository CI lie outside this review.",
+    "domains": "n, i, j and p are natural numbers. The common row is n, the upper endpoint is inclusive, and positivity of i plus the ordered inequalities implies n ≥ 4 on admissible triples.",
+    "nonvacuity": "At (n,i,j) = (4,1,2), the coefficients are 4 and 6 and p = 2 divides their gcd. At (16,2,6), the gcd is 8 and its sole prime factor equals i.",
+    "preparer": "site-publication-8d9013ea965485e5152a5e6422f458bbef33287b",
+    "reviewer": "site-review-ppBijABC-1woWlP738t-pVfUOJ-0NY-U0sc-Xs5r-64",
+    "source_sha256": "a5a1898a1c14de477c27f2bf90e3c409687791a1653909a0bb1c1b3d78d73cfb",
+    "target_digest": "a764df3d71dc7a563e61c775682913773e56671f734e8c8b7c3bfbe1fe8b4dfb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "George Szekeres"
+    ],
+    "locator": "Printed p. 97, Conjecture 1, equation (4).",
+    "path": "README.md",
+    "prior_credit": "Erdős and Szekeres posed the conjecture and proved the gcd bound in equation (3). Paul Lee registered a formal proof in the range where the square of the larger lower index is strictly less than the row index. Liam Price’s proof claim, produced with GPT 5.6 Sol Pro, gives two further restricted ranges.",
+    "revision": "8d9013ea965485e5152a5e6422f458bbef33287b",
+    "sha256": "a5a1898a1c14de477c27f2bf90e3c409687791a1653909a0bb1c1b3d78d73cfb"
+  },
+  "source_digest": "a5a1898a1c14de477c27f2bf90e3c409687791a1653909a0bb1c1b3d78d73cfb",
+  "sources": {
+    "README.md": {
+      "sha256": "a5a1898a1c14de477c27f2bf90e3c409687791a1653909a0bb1c1b3d78d73cfb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n i j : ℕ,\n  1 ≤ i → i < j → j ≤ n / 2 →\n    ∃ p : ℕ, Nat.Prime p ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)\n)\n",
+    "state": "preparing",
+    "target_digest": "a764df3d71dc7a563e61c775682913773e56671f734e8c8b7c3bfbe1fe8b4dfb"
+  },
+  "target_id": "proposition"
+}
