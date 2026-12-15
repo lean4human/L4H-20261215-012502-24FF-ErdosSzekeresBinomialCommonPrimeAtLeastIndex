@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012502-24FF-ErdosSzekeresBinomialCommonPrimeAtLeastIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a764df3d71dc7a563e61c775682913773e56671f734e8c8b7c3bfbe1fe8b4dfb",
+      "source": {
+        "revision": "2a2d3a106b32d577aae9d6b904f02be43f38b1f5",
+        "path": "README.md",
+        "sha256": "c9930f1c73c623db3bb308af45bd20dcde4e856e8f5c82f2bec2935454492925",
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed p. 97, Conjecture 1, equation (4).",
+        "prior_credit": "Erdős and Szekeres posed the conjecture and proved the gcd bound in equation (3). Paul Lee registered a formal proof in the range where the square of the larger lower index is strictly less than the row index. Liam Price’s proof claim, produced with GPT 5.6 Sol Pro, gives two further restricted ranges."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every admissible triple, does there exist a prime $p\\ge i$ that satisfies the following divisibility condition?\n$$\np\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+          "title": "Erdős Problem 699 on a common prime divisor of two binomial coefficients",
+          "value": "It states the size guarantee for a prime shared by two entries of one binomial row and gives one fixed target for comparing partial results."
+        },
+        "zh": {
+          "statement": "对每个符合条件的三元组，是否存在素数 $p\\ge i$，满足下列整除条件？\n$$\np\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+          "title": "Erdős 第 699 题关于同行两个二项式系数的公素因子",
+          "value": "固定同行两个二项式系数所共有的素因子的大小要求，使各项部分结果可按同一命题比较。"
+        }
+      }
+    }
+  }
 }
